@@ -17,7 +17,7 @@ homelab/
 │   └── logo.png
 ├── media-server/
 │   └── arr-stack/
-│       ├── docker-compose.yml # Sonarr, Radarr, Prowlarr, SABnzbd, Plex
+│       ├── docker-compose.yml # Sonarr, Radarr, Prowlarr, SABnzbd, Unpackerr, Plex
 │       └── .env.example
 ├── network/
 │   └── dns-stack/

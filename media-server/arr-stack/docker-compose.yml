@@ -131,6 +131,30 @@ services:
       - 8080:8080
     restart: unless-stopped
 
+  # Extracts RAR/ZIP downloads so Sonarr/Radarr can import them (fixes "Found archive file").
+  # Original archives are kept for seeding; extracted files are removed after import.
+  unpackerr:
+    <<: *default-logging
+    image: golift/unpackerr:latest
+    container_name: unpackerr
+    user: ${PUID:-1000}:${PGID:-1000}
+    environment:
+      - TZ=${TZ:-UTC}
+      - UN_LOG_FILE=/config/unpackerr.log
+      - UN_SONARR_0_URL=http://sonarr:8989/sonarr
+      - UN_SONARR_0_API_KEY=${SONARR_API_KEY}
+      - UN_SONARR_0_PATHS_0=${MEDIA_ROOT:-/mnt/media}/downloads
+      - UN_RADARR_0_URL=http://radarr:7878/radarr
+      - UN_RADARR_0_API_KEY=${RADARR_API_KEY}
+      - UN_RADARR_0_PATHS_0=${MEDIA_ROOT:-/mnt/media}/downloads
+    volumes:
+      - ${CONFIG_ROOT:-/home/reshdesu/data/config}/unpackerr:/config
+      - ${MEDIA_ROOT:-/mnt/media}:${MEDIA_ROOT:-/mnt/media}
+    depends_on:
+      - sonarr
+      - radarr
+    restart: unless-stopped
+
   plex:
     <<: *default-logging
     image: lscr.io/linuxserver/plex:latest

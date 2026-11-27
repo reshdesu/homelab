@@ -16,7 +16,7 @@ The homelab currently consists of two primary nodes:
 - **Key Services**:
   - **Caddy** (Global Reverse Proxy): Runs as a systemd service. Configuration is at `caddy/Caddyfile`.
   - **Dashboard**: Static HTML/CSS hosted at `/var/www/dashboard` (source in `dashboard/`).
-  - **Arr Stack**: Sonarr, Radarr, Prowlarr, SABnzbd, Plex. (Runs via Docker in `media-server/arr-stack/`).
+  - **Arr Stack**: Sonarr, Radarr, Prowlarr, SABnzbd, Unpackerr, Plex. (Runs via Docker in `media-server/arr-stack/`).
 
 ### 2. Network - The Network Node
 - **Role**: Hosts core DNS, SSO, and monitoring services.
