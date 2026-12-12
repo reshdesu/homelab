@@ -1,0 +1,14 @@
+# Local secrets and machine-specific details (never commit these)
+network/dns-stack/.env
+network/dns-stack/authelia/users_database.yml
+network/dns-stack/authelia/secrets/
+network/inventory.md
+
+# Runtime data written by the network stack
+network/dns-stack/authelia/db.sqlite3
+network/dns-stack/authelia/notification.txt
+network/dns-stack/uptime-kuma-data/
+network/dns-stack/etc-pihole/
+network/dns-stack/etc-dnsmasq.d/
+network/dns-stack/caddy-data/
+network/dns-stack/caddy-config/

@@ -1,5 +1,6 @@
 theme: dark
-jwt_secret: "insecure_jwt_secret_for_homelab"
+# Secrets are not stored here. deploy.sh writes them to ./authelia/secrets/ (gitignored)
+# and docker-compose.yml passes them in with AUTHELIA_*_FILE variables.
 default_redirection_url: https://kuma.loki.lab
 
 server:
@@ -29,13 +30,11 @@ access_control:
 
 session:
   name: authelia_session
-  secret: "insecure_session_secret_for_homelab"
   expiration: 3600
   inactivity: 300
   domain: loki.lab
 
 storage:
-  encryption_key: "an_insecure_but_sufficiently_long_key_for_homelab"
   local:
     path: /config/db.sqlite3
 

@@ -1,0 +1,10 @@
+# Copy to users_database.yml (gitignored) and replace the hash.
+# Generate one with:
+#   docker run --rm authelia/authelia:latest authelia crypto hash generate argon2
+users:
+  your-username:
+    displayname: "Your Name"
+    password: "$argon2id$REPLACE_WITH_YOUR_HASH"
+    email: you@loki.lab
+    groups:
+      - admins
