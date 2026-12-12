@@ -176,12 +176,13 @@ services:
 
   watchtower:
     <<: *default-logging
-    image: containrrr/watchtower
+    # containrrr/watchtower is archived and its Docker client is too old for
+    # Docker 29+. This maintained fork negotiates the API version itself.
+    image: nickfedor/watchtower:latest
     container_name: watchtower
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      - DOCKER_API_VERSION=1.44
       - WATCHTOWER_CLEANUP=true
       # Check for updates every day at 3:17 AM to avoid registry rate limits
       - WATCHTOWER_SCHEDULE=0 17 3 * * *
