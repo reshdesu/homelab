@@ -27,28 +27,30 @@ sudo systemctl stop sonarr radarr prowlarr plexmediaserver sabnzbdplus 2>/dev/nu
 # Stop user-instantiated sabnzbdplus service if running
 sudo systemctl stop sabnzbdplus@* 2>/dev/null || true
 
-# 3. Create Docker config directories
-echo "Creating config directories in ./arr-stack/config/..."
-mkdir -p ./arr-stack/config/{sonarr,radarr,prowlarr,sabnzbd,plex}
+# 3. Create Docker config directories (the folder docker-compose.yml mounts)
+CONFIG_ROOT="$(grep -E '^CONFIG_ROOT=' ./arr-stack/.env 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '"')"
+CONFIG_ROOT="${CONFIG_ROOT:-$HOME/data/config}"
+echo "Creating config directories in $CONFIG_ROOT/..."
+mkdir -p "$CONFIG_ROOT"/{sonarr,radarr,prowlarr,sabnzbd,plex}
 
 # 4. Copy configuration data
-echo "Copying application data from /var/lib/ to ./arr-stack/config/..."
+echo "Copying application data from /var/lib/ to $CONFIG_ROOT/..."
 if [ -d "/var/lib/sonarr" ]; then
-    sudo cp -a /var/lib/sonarr/. ./arr-stack/config/sonarr/
+    sudo cp -a /var/lib/sonarr/. "$CONFIG_ROOT"/sonarr/
     echo "[SUCCESS] Copied Sonarr configuration."
 else
     echo "[ERROR] /var/lib/sonarr not found. Skipping."
 fi
 
 if [ -d "/var/lib/radarr" ]; then
-    sudo cp -a /var/lib/radarr/. ./arr-stack/config/radarr/
+    sudo cp -a /var/lib/radarr/. "$CONFIG_ROOT"/radarr/
     echo "[SUCCESS] Copied Radarr configuration."
 else
     echo "[ERROR] /var/lib/radarr not found. Skipping."
 fi
 
 if [ -d "/var/lib/prowlarr" ]; then
-    sudo cp -a /var/lib/prowlarr/. ./arr-stack/config/prowlarr/
+    sudo cp -a /var/lib/prowlarr/. "$CONFIG_ROOT"/prowlarr/
     echo "[SUCCESS] Copied Prowlarr configuration."
 else
     echo "[ERROR] /var/lib/prowlarr not found. Skipping."
@@ -56,18 +58,18 @@ fi
 
 if [ -d "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server" ]; then
     echo "Copying Plex Media Server data (this may take a minute)..."
-    sudo mkdir -p "./arr-stack/config/plex/Library/Application Support"
-    sudo cp -a "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server" "./arr-stack/config/plex/Library/Application Support/"
+    sudo mkdir -p "$CONFIG_ROOT/plex/Library/Application Support"
+    sudo cp -a "/var/lib/plexmediaserver/Library/Application Support/Plex Media Server" "$CONFIG_ROOT/plex/Library/Application Support/"
     echo "[SUCCESS] Copied Plex configuration."
 else
     echo "[ERROR] Plex database not found. Skipping."
 fi
 
 if [ -d "$HOME/.sabnzbd" ]; then
-    sudo cp -a "$HOME/.sabnzbd/." ./arr-stack/config/sabnzbd/
+    sudo cp -a "$HOME/.sabnzbd/." "$CONFIG_ROOT"/sabnzbd/
     # Patch SABnzbd's host whitelist so Docker containers can communicate with it
-    if [ -f "./arr-stack/config/sabnzbd/sabnzbd.ini" ]; then
-        sudo sed -i 's/^host_whitelist = \(.*\)/host_whitelist = \1, sabnzbd, sabnzbd:8080/' ./arr-stack/config/sabnzbd/sabnzbd.ini
+    if [ -f "$CONFIG_ROOT/sabnzbd/sabnzbd.ini" ]; then
+        sudo sed -i 's/^host_whitelist = \(.*\)/host_whitelist = \1, sabnzbd, sabnzbd:8080/' "$CONFIG_ROOT"/sabnzbd/sabnzbd.ini
     fi
     echo "[SUCCESS] Copied and patched SABnzbd configuration."
 else
@@ -79,10 +81,10 @@ fi
 USER_UID=$(id -u)
 USER_GID=$(id -g)
 echo "Fixing permissions on copied configurations to match current user ($USER_UID:$USER_GID)..."
-sudo chown -R "$USER_UID":"$USER_GID" ./arr-stack/config
+sudo chown -R "$USER_UID":"$USER_GID" "$CONFIG_ROOT"
 
 # Remove pid files to prevent startup locks in docker
-find ./arr-stack/config/ -name "*.pid" -type f -delete 2>/dev/null || true
+find "$CONFIG_ROOT"/ -name "*.pid" -type f -delete 2>/dev/null || true
 
 # 5b. Fix ownership of pre-existing media library files
 # Files created by old native system users (sonarr, radarr, etc.) will have a different
