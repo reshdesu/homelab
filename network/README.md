@@ -65,3 +65,37 @@ To deploy or update the stack on a node:
 cd dns-stack
 docker compose up -d
 ```
+
+---
+
+## Local secrets (not in git)
+
+These files stay on the network node and are listed in the repo's `.gitignore`:
+
+| File | How to create it |
+|------|------------------|
+| `dns-stack/.env` | Copy `.env.example`, set `PIHOLE_PASSWORD`. |
+| `dns-stack/authelia/users_database.yml` | Copy `users_database.yml.example`, put in a hash from `docker run --rm authelia/authelia:latest authelia crypto hash generate argon2`. |
+| `dns-stack/authelia/secrets/*` | `deploy.sh` generates them on a fresh install. |
+| `inventory.md` | Copy `inventory.example.md`. |
+
+On a node that already runs Authelia, write the database's current storage key into
+`authelia/secrets/storage_encryption_key` before redeploying, or Authelia can't read
+`db.sqlite3`. To change that key later, stop Authelia and run
+`authelia storage encryption change-key` against the database.
+
+## Uptime Kuma login
+
+Uptime Kuma uses its own login. It runs with host networking, so port 3001 is open to
+anything on the LAN, and the odin Caddy route on `:3001` doesn't pass through Authelia.
+
+To turn the login back on for an instance that was deployed with auth disabled:
+
+```bash
+cd network/dns-stack
+docker exec uptime-kuma sqlite3 data/kuma.db "UPDATE setting SET value='false' WHERE key='disableAuth';"
+docker exec uptime-kuma sqlite3 data/kuma.db "DELETE FROM user WHERE username='admin' AND password='disabled';"
+docker compose restart uptime-kuma
+```
+
+Then open Kuma straight away and create the admin account on the setup page.

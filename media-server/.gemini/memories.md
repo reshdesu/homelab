@@ -7,7 +7,7 @@ This folder holds project-specific memory files to help AI coding assistants (li
 ## 1. System Environment
 * **Host OS**: Ubuntu Linux
 * **Host User**: `reshdesu` (UID: `1000`, GID: `1000`)
-* **Tailscale Domain**: `odin.tail04f242.ts.net` (Resolves to local IP `100.89.25.41` on the Tailnet)
+* **Tailscale Domain**: `your-media-center.ts.net` (Resolves to local IP `100.x.y.z` on the Tailnet)
 * **Media Root**: `/mnt/media/`
   * Subdirectories:
     * `/mnt/media/TV` (TV Library)

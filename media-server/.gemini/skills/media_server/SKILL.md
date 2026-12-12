@@ -74,7 +74,7 @@ curl -vk https://your-media-center.ts.net/
    * NEVER commit `/home/reshdesu` directly to files in Git.
    * ALWAYS use `$HOME` inside scripts, `~/` in documentation, or path parameters.
 2. **Tailscale Address Privacy**:
-   * NEVER commit your actual tailnet address (`odin.tail04f242.ts.net`) directly to Git.
+   * NEVER commit your actual tailnet address (`your-media-center.ts.net`) directly to Git.
    * ALWAYS use the placeholder `your-media-center.ts.net` inside `configs/caddy/Caddyfile`.
    * The `setup.sh` deployment script will automatically resolve the host's actual tailnet address and swap it during host deployment.
 3. **Caddy Executable Path**:
