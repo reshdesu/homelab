@@ -10,6 +10,9 @@ This file serves as the core brain for this repository. If you are an AI assista
 ## Server Nodes
 The homelab currently consists of two primary nodes:
 
+## Server Nodes
+The homelab currently consists of two primary nodes:
+
 ### 1. Media Server - The Media & Proxy Node
 - **Role**: Serves as the primary entry point (Caddy Reverse Proxy), hosts the static Dashboard UI, and runs the Media Stack.
 - **Repository Path**: `media-server/`
@@ -17,6 +20,7 @@ The homelab currently consists of two primary nodes:
   - **Caddy** (Global Reverse Proxy): Runs as a systemd service. Configuration is at `caddy/Caddyfile`.
   - **Dashboard**: Static HTML/CSS hosted at `/var/www/dashboard` (source in `dashboard/`).
   - **Arr Stack**: Sonarr, Radarr, Prowlarr, SABnzbd, Unpackerr, Plex. (Runs via Docker in `media-server/arr-stack/`).
+- **Note**: Authelia secrets in git history are considered burned and have been rotated.
 
 ### 2. Network - The Network Node
 - **Role**: Hosts core DNS, SSO, and monitoring services.
@@ -26,6 +30,7 @@ The homelab currently consists of two primary nodes:
   - **Uptime Kuma**: Port 3001.
   - **Authelia**: Port 9091.
   - **Audiobookshelf**: Port 13378.
+...
 
 - **Prowlarr Integration**: Prowlarr communicates with Sonarr and Radarr via container hostnames (`http://sonarr:8989/sonarr` and `http://radarr:7878/radarr`). The `/sonarr` and `/radarr` sub-paths MUST be appended to the base URL in Prowlarr's Application settings to match the `<UrlBase>` defined in Sonarr/Radarr `config.xml`, avoiding HTTP 307 redirects.
 

@@ -15,7 +15,7 @@ if [ ! -d "./arr-stack" ]; then
     exit 1
 fi
 
-CONFIG_ROOT="$(grep -E '^CONFIG_ROOT=' ./arr-stack/.env 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '"')"
+CONFIG_ROOT="${CONFIG_ROOT:-$(grep -E '^CONFIG_ROOT=' ./arr-stack/.env 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '"')}"
 CONFIG_ROOT="${CONFIG_ROOT:-/home/reshdesu/data/config}"
 CONFIG_PARENT="$(dirname "$CONFIG_ROOT")"
 CONFIG_NAME="$(basename "$CONFIG_ROOT")"

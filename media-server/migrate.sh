@@ -28,7 +28,7 @@ sudo systemctl stop sonarr radarr prowlarr plexmediaserver sabnzbdplus 2>/dev/nu
 sudo systemctl stop sabnzbdplus@* 2>/dev/null || true
 
 # 3. Create Docker config directories (the folder docker-compose.yml mounts)
-CONFIG_ROOT="$(grep -E '^CONFIG_ROOT=' ./arr-stack/.env 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '"')"
+CONFIG_ROOT="${CONFIG_ROOT:-$(grep -E '^CONFIG_ROOT=' ./arr-stack/.env 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '"')}"
 CONFIG_ROOT="${CONFIG_ROOT:-$HOME/data/config}"
 echo "Creating config directories in $CONFIG_ROOT/..."
 mkdir -p "$CONFIG_ROOT"/{sonarr,radarr,prowlarr,sabnzbd,plex}

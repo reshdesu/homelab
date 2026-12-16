@@ -77,7 +77,9 @@ services:
   # Watchtower: Automated Container Updates
   # --------------------------------------------------------
   watchtower:
-    image: containrrr/watchtower:latest
+    # containrrr/watchtower is archived and its Docker client is too old for
+    # Docker 29+. This maintained fork negotiates the API version itself.
+    image: nickfedor/watchtower:latest
     container_name: watchtower
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
