@@ -19,7 +19,7 @@ fi
 # Back up the folder the containers actually mount. docker-compose.yml reads
 # CONFIG_ROOT from arr-stack/.env; this script runs as root from cron, so $HOME
 # can't be used as a fallback.
-CONFIG_ROOT="$(grep -E '^CONFIG_ROOT=' ./arr-stack/.env 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '"')"
+CONFIG_ROOT="${CONFIG_ROOT:-$(grep -E '^CONFIG_ROOT=' ./arr-stack/.env 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '"')}"
 CONFIG_ROOT="${CONFIG_ROOT:-/home/reshdesu/data/config}"
 if [ ! -d "$CONFIG_ROOT/sonarr" ] || [ ! -d "$CONFIG_ROOT/radarr" ]; then
     echo "Error: $CONFIG_ROOT doesn't look like the live config folder (no sonarr/ or radarr/). Aborting."

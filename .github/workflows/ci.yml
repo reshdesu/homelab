@@ -19,9 +19,10 @@ jobs:
         with:
           fetch-depth: 0 # Required to push back to the repo
 
-      - name: Run Full Sandbox Test & Coverage
-        run: |
-          make test
+       - name: Run Full Sandbox Test & Coverage
+         run: |
+           cd media-server
+           make test
 
       - name: Parse Coverage & Update Badge
         if: github.ref == 'refs/heads/main'

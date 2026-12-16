@@ -76,3 +76,6 @@ homelab/
 ## Backup and Restoration
 
 Daily backup scripts for application configuration files are scheduled via system cron. Runtime data directories should be backed up independently.
+-e 
+
+![Coverage](https://img.shields.io/badge/Coverage-100%25-brightgreen)
