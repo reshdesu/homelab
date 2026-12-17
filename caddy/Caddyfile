@@ -64,7 +64,7 @@ odin.tail04f242.ts.net {
       tls {
           get_certificate tailscale
       }
-      reverse_proxy 192.168.50.243:9091
+        reverse_proxy http://192.168.50.243:9091
   }
    
   # Audiobookshelf - Dedicated Port
