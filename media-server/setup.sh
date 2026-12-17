@@ -42,7 +42,7 @@ if [ -f "../caddy/Caddyfile" ]; then
     # Prompt for Network Node IP if running interactively
     if [ -z "$NETWORK_NODE_IP" ]; then
         if [ -n "$DISABLE_WHIPTAIL" ]; then
-            NETWORK_NODE_IP="192.168.1.243"
+            NETWORK_NODE_IP="192.168.50.243"
         elif command -v whiptail >/dev/null 2>&1; then
             NETWORK_NODE_IP=$(whiptail --title "Network Node IP" --inputbox "Enter the IP address of your Network Node (Pi-hole/Kuma):" 10 60 "192.168.1.243" 3>&1 1>&2 2>&3 || echo "192.168.1.243")
         else
