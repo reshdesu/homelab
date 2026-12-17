@@ -1,11 +1,8 @@
 theme: dark
 # Secrets are not stored here. deploy.sh writes them to ./authelia/secrets/ (gitignored)
 # and docker-compose.yml passes them in with AUTHELIA_*_FILE variables.
-default_redirection_url: https://kuma.loki.lab
-
 server:
-  host: 0.0.0.0
-  port: 9091
+  address: tcp://0.0.0.0:9091/
 
 log:
   level: info
@@ -25,14 +22,19 @@ access_control:
       resources:
         - "^/api.*"
     # Require 1FA (Username/Password) for all other routes
-    - domain: "*.loki.lab"
+    - domain:
+        - "*.loki.lab"
+        - "odin.tail04f242.ts.net"
       policy: one_factor
 
 session:
   name: authelia_session
   expiration: 3600
   inactivity: 300
-  domain: loki.lab
+  cookies:
+    - domain: odin.tail04f242.ts.net
+      authelia_url: https://odin.tail04f242.ts.net:9091
+      default_redirection_url: https://odin.tail04f242.ts.net/
 
 storage:
   local:
