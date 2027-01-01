@@ -16,7 +16,10 @@ RUN echo '#!/bin/bash\necho "test.ts.net"' > /usr/local/bin/tailscale && chmod +
 RUN echo '#!/bin/bash\nexit 0' > /usr/local/bin/docker && chmod +x /usr/local/bin/docker
 RUN git config --global --add safe.directory /workspace
 
+# Built from the repository root: setup.sh reads ../caddy and ../dashboard
+COPY caddy /caddy
+COPY dashboard /dashboard
 WORKDIR /workspace
-COPY . /workspace
+COPY media-server /workspace
 
 CMD ["/bin/bash", "./tests/docker_test_runner.sh"]

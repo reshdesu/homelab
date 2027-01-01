@@ -1,0 +1,13 @@
+# The CI sandbox (media-server/tests/Dockerfile) builds from the repository root.
+# Send only what the tests need, and never live data or secrets.
+*
+!caddy
+!dashboard
+!media-server
+media-server/.gemini
+media-server/coverage
+media-server/certs
+media-server/arr-stack/.env*
+!media-server/arr-stack/.env.example
+media-server/arr-stack/config
+media-server/arr-stack/gluetun

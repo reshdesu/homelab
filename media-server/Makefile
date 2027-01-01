@@ -28,13 +28,13 @@ restore: ## Restore Docker container databases from /mnt/media/Backups
 
 test: ## Run the full suite of regression and integration tests securely inside a Docker CI sandbox
 	@echo "Building isolated Docker CI sandbox..."
-	@sudo docker build -t odin-ci-sandbox -f tests/Dockerfile . > /dev/null
+	@sudo docker build -t odin-ci-sandbox -f tests/Dockerfile .. > /dev/null
 	@echo "Running test suite inside sandbox..."
 	@sudo docker run --rm --security-opt seccomp=unconfined odin-ci-sandbox /bin/bash ./tests/docker_test_runner.sh
 
 coverage: ## Run all tests inside the Docker CI sandbox with kcov coverage tracking
 	@echo "Building isolated Docker CI sandbox for coverage..."
-	@sudo docker build -t odin-ci-sandbox -f tests/Dockerfile . > /dev/null
+	@sudo docker build -t odin-ci-sandbox -f tests/Dockerfile .. > /dev/null
 	@echo "Running code coverage analysis inside sandbox..."
 	@mkdir -p coverage
 	@sudo docker run --rm --security-opt seccomp=unconfined -v $(PWD)/coverage:/workspace/coverage odin-ci-sandbox /bin/bash -c "kcov --clean --include-path=/workspace coverage ./tests/docker_test_runner.sh > /dev/null 2>&1"
